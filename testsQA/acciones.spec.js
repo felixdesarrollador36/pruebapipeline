@@ -13,7 +13,7 @@ import { test, expect } from '@playwright/test';
 test('validar login con credenciales correctas', async ({ page }, testInfo) => {
   await page.goto('https://mentetester.com/login');
  
-  const ruta = testInfo.outputPath('captura-login-mente-tester')
+  const ruta = testInfo.outputPath('captura-login-mente-tester.png');
 
   await page.screenshot({path: ruta, fullPage: true});
 

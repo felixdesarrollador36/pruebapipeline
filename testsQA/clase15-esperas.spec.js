@@ -22,14 +22,18 @@ test.describe('Clase 15 - Esperas', () => {
     const password = page.getByTestId('mt-input-login-password');
     const submit = page.getByTestId('mt-button-login-submit');
 
+    // Aserciones web-first también reintentan hasta el timeout (antes del envío)
+    await expect(submit).toBeVisible();
+
     // No hace falta "esperar manualmente": click/fill ya reintentan
     await email.fill('elcristiano9095@gmail.com');
     await password.fill('123456');
-    await submit.click();
-
-    // Aserciones web-first también reintentan hasta el timeout
-    await expect(submit).toBeVisible();
     await expect(email).toHaveValue('elcristiano9095@gmail.com');
+
+    await Promise.all([
+      page.waitForURL(/\/(dashboard|admin|login)/, { timeout: 15_000 }),
+      submit.click(),
+    ]);
   });
 
   test('auto-espera con expect y estados del DOM', async ({ page }) => {
@@ -101,8 +105,10 @@ test.describe('Clase 15 - Esperas', () => {
     await email.fill('elcristiano9095@gmail.com');
     await page.getByTestId('mt-input-login-password').fill('123456');
 
-    // 4) Esperar resultado observable, no tiempo fijo
-    await submit.click();
-    await expect(submit).toBeVisible(); // o URL / mensaje de éxito según tu flujo
+    // 4) Esperar resultado observable (navegación), no tiempo fijo
+    await Promise.all([
+      page.waitForURL(/\/(dashboard|admin|login)/, { timeout: 15_000 }),
+      submit.click(),
+    ]);
   });
 });
